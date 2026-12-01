@@ -2,8 +2,8 @@ name: Sync ConnectCSE to Google Drive
 
 on:
   schedule:
-    # Runs every 5 hours (00:00, 05:00, 10:00, 15:00, 20:00 UTC)
-    - cron: "0 */5 * * *"
+    # Runs every hour (at minute 0 of every hour UTC)
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 jobs:

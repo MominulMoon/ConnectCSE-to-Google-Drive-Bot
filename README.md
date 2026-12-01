@@ -21,7 +21,7 @@ connectcse-drive-bot/
 ├── auth_drive.py              # One-time local Google OAuth helper for refresh tokens
 ├── requirements.txt           # Pure-Python dependencies (requests, beautifulsoup4, python-dotenv)
 ├── .env.example               # Template for local credentials and folder ID
-└── .github/workflows/sync.yml # GitHub Actions workflow running every 5 hours
+└── .github/workflows/sync.yml # GitHub Actions workflow running every hour
 ```
 
 ## How to use
@@ -80,7 +80,7 @@ Useful flags:
    - `GOOGLE_CLIENT_ID`
    - `GOOGLE_CLIENT_SECRET`
    - `GOOGLE_REFRESH_TOKEN`
-3. Open the **Actions** tab, select **Sync ConnectCSE to Google Drive**, and click **Run workflow** once. After that, `.github/workflows/sync.yml` runs every 5 hours at `00:00`, `05:00`, `10:00`, `15:00`, and `20:00` UTC.
+3. Open the **Actions** tab, select **Sync ConnectCSE to Google Drive**, and click **Run workflow** once. After that, `.github/workflows/sync.yml` runs every hour on the hour (UTC).
 
 ### 5. Switch Google accounts later
 

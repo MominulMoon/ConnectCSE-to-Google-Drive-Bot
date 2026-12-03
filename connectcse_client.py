@@ -54,7 +54,11 @@ class ConnectCSEClient:
 
         soup = BeautifulSoup(page.text, "html.parser")
         token_input = soup.find("input", {"name": "_token"})
-        if not isinstance(token_input, Tag) or not token_input.get("value"):
+        csrf_token = token_input.get("value") if isinstance(token_input, Tag) else None
+        if not csrf_token:
+            token_meta = soup.find("meta", {"name": "csrf-token"})
+            csrf_token = token_meta.get("content") if isinstance(token_meta, Tag) else None
+        if not csrf_token:
             raise RuntimeError("Could not find Laravel _token on the login page.")
 
         form = soup.find("form")
@@ -63,7 +67,7 @@ class ConnectCSEClient:
             action = urljoin(login_url, str(form["action"]))
 
         payload = {
-            "_token": str(token_input["value"]),
+            "_token": str(csrf_token),
             "email": self.config.email,
             "password": self.config.password,
         }
